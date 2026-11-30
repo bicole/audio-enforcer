@@ -24,7 +24,12 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  compliance-gate:
+    uses: bicole/repo-compliance/.github/workflows/compliance-check.yml@main
+    secrets: inherit
+
   release:
+    needs: compliance-gate
     name: Build, release, and publish
     if: >-
       ${{
